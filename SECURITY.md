@@ -2,15 +2,16 @@
 
 # Security policy
 
-BCM283x_2711-GPCLK-DKMS is pre-release engineering work. No version is currently
-advertised as supported or qualified for production use.
+BCM283x_2711-GPCLK-DKMS is a historical reference preserving a negative
+feasibility result. It has no supported, installable, or production-qualified
+version, and no live module capability was completed.
 
-Please report a suspected vulnerability privately through GitHub's security
-advisory feature for `WsprryPi/BCM283x_2711-GPCLK-DKMS` once the repository is
-published. Do not include sensitive details in a public issue before a private
-reporting channel is available.
+If preserved source or documentation appears to create a security risk, use
+GitHub's private security-advisory feature for
+`WsprryPi/BCM283x_2711-GPCLK-DKMS`. Do not include sensitive details in a
+public report.
 
-Security-sensitive areas include:
+The historical investigation treated these areas as security-sensitive:
 
 - UAPI validation and device-node permissions;
 - integer bounds, structure sizes, and userspace memory handling;

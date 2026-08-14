@@ -2,7 +2,7 @@
 
 # BCM GPCLK DKMS module engineering contract
 
-Status: architectural authority; product Phase L1 adoption gate blocked
+Status: architectural authority; product Phase L1 closed with negative feasibility decision
 Project: [`WsprryPi/BCM283x_2711-GPCLK-DKMS`](https://github.com/WsprryPi/BCM283x_2711-GPCLK-DKMS)
 Product tracker: [`WsprryPi/WsprryPi#413`](https://github.com/WsprryPi/WsprryPi/issues/413)
 Product contract: [Pre-Pi 5 GPIO DKMS Feasibility Contract at `440628a`](https://github.com/WsprryPi/WsprryPi/blob/440628a97fd12b0743c3e34db1879c46a00295c4/docs/research/pre-pi5-gpio-dkms-feasibility-contract.md)
@@ -163,6 +163,13 @@ also collapses. Some lower-frequency plans have distinct endpoints, but remain
 behaviorally unqualified. Static capability must remain unavailable for live
 product use until explicit product authority and exact L4 equivalence evidence
 both exist.
+
+Phase L1E's [representative build and feasibility decision](../research/phase-l1e-representative-build-feasibility-decision.md)
+records clean inert-skeleton builds against locally installed Raspberry Pi
+ARM64 6.18.34 and 6.18.39 headers. Those results are no higher than
+`Compatible-unqualified`; they do not supply a feasible execution mechanism.
+The complete L1 gate therefore closes negatively, with adoption rejected for
+BCM2835, BCM2836, BCM2837, and BCM2711 under the current product contract.
 
 ## 6. Component architecture
 

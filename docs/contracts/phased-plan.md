@@ -26,7 +26,7 @@ evidence and an explicit product-contract interpretation or amendment.
 
 ## Phase L1 - Source and kernel-interface feasibility
 
-Status: **in progress**.
+Status: **closed with a negative feasibility decision**.
 
 Completed evidence:
 
@@ -49,6 +49,10 @@ Completed evidence:
   conditional common-clock-only alternative, with the
   [execution record](../research/phase-l1d-static-divider-alternative.md) and
   [adversarial assessment](../reviews/phase-l1d-adversarial-assessment.md);
+- [Phase L1E](phase-l1e-representative-build-feasibility-decision-prompt.md)
+  builds the inert skeleton against available representative headers and makes
+  the final [feasibility decision](../research/phase-l1e-representative-build-feasibility-decision.md)
+  with an independent [adversarial exit assessment](../reviews/phase-l1e-adversarial-assessment.md);
 - the legacy mailbox/DMA0/PWM/GPCLK0 path and the alternating-destination
   DMAengine gap are identified;
 - the stock PWM API's lack of FIFO/DREQ pacing and whole-peripheral ownership,
@@ -99,11 +103,14 @@ L1D alternative result:
   exclusive enable/route lease and sleepable rate changes have no product
   deadline or phase-continuity contract.
 
-Exit gate: **not passed**. No credible supported-interface design at the pinned
+Exit gate: **failed; Phase L1 closed**. No credible supported-interface design at the pinned
 kernel identity both materially improves ownership and preserves the required
 faithful dither behavior. L1D does not promote static division: explicit
 product-contract authority and later behavioral-equivalence evidence remain
-mandatory before it can be considered a product path.
+mandatory before it can be considered a product path. L1E's representative
+ARM64 builds reach only `Compatible-unqualified` and cannot change that design
+result. BCM2835, BCM2836, BCM2837, and BCM2711 are rejected for adoption under
+the current contract.
 
 ## Phase L2 - Offline contract prototype
 
@@ -112,12 +119,15 @@ Status: **partial declarations only; gate not passed**.
 Phase 2A already provides the canonical UAPI declaration, compatibility schema,
 inert source seams, licensing checks, identity lock, and host ABI tests. It does
 not provide functional validation/lifetime behavior, `dkms.conf`, overlays, a
-device endpoint, representative kernel-header build evidence, or proof that all
-required mechanisms exist.
+device endpoint, representative functional-module build evidence, or proof that
+all required mechanisms exist. L1E adds representative ARM64 kernel-header
+build evidence for the inert declarations only.
 
-After L1 passes, L2 may implement offline validation/lifecycle logic, build
-against representative identified headers, define every partial-acquisition
-cleanup path, and prepare a GPIO4-only clock-disabled test plan.
+L2 remains blocked by L1's negative closure. Only a new, explicitly authorized
+feasibility gate following a product-contract decision could permit offline
+functional validation/lifecycle implementation, representative builds of that
+implementation, partial-acquisition cleanup definitions, or preparation of a
+GPIO4-only clock-disabled test plan.
 
 Exit gate: representative builds and deterministic offline tests pass, and no
 design depends on an unidentified or unavailable kernel mechanism.
