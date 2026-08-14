@@ -41,6 +41,10 @@ Completed evidence:
   `f7b06ac1`, with the
   [execution record](../research/phase-l1b-stock-kernel-api-ownership-mapping.md)
   and [adversarial assessment](../reviews/phase-l1b-adversarial-assessment.md);
+- [Phase L1C](phase-l1c-faithful-dither-feasibility-prompt.md) tests the
+  complete faithful dither ownership chain, with the
+  [execution record](../research/phase-l1c-faithful-dither-feasibility.md) and
+  [adversarial assessment](../reviews/phase-l1c-adversarial-assessment.md);
 - the legacy mailbox/DMA0/PWM/GPCLK0 path and the alternating-destination
   DMAengine gap are identified;
 - the stock PWM API's lack of FIFO/DREQ pacing and whole-peripheral ownership,
@@ -63,6 +67,19 @@ L1B feasibility result:
 - the product authority must decide whether to reject/retain the faithful path
   or explicitly authorize a static-divider interpretation and equivalence
   study before functional implementation proceeds.
+
+L1C feasibility result:
+
+- BCM implements no interleaved, peripheral-vector, or immediate-data
+  preparation path;
+- separately configured descriptors may capture separate destinations, but a
+  completion interrupt/software path starts each successor and cannot form the
+  uninterrupted legacy PWM-DREQ ring;
+- coherent allocation and synchronous callback quiescence are credible narrow
+  primitives, while clean hardware drain still needs target fault evidence;
+  and
+- current read-only Pi 4 evidence on `wspr4` corroborates the provider surface
+  without promoting compatibility or qualification.
 
 Exit gate: **not passed**. No credible supported-interface design at the pinned
 kernel identity both materially improves ownership and preserves the required

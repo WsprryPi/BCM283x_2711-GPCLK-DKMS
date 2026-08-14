@@ -2,7 +2,7 @@
 
 # BCM GPCLK DKMS module engineering contract
 
-Status: architectural authority; product Phase L1 feasibility incomplete
+Status: architectural authority; product Phase L1 adoption gate blocked
 Project: [`WsprryPi/BCM283x_2711-GPCLK-DKMS`](https://github.com/WsprryPi/BCM283x_2711-GPCLK-DKMS)
 Product tracker: [`WsprryPi/WsprryPi#413`](https://github.com/WsprryPi/WsprryPi/issues/413)
 Product contract: [Pre-Pi 5 GPIO DKMS Feasibility Contract at `440628a`](https://github.com/WsprryPi/WsprryPi/blob/440628a97fd12b0743c3e34db1879c46a00295c4/docs/research/pre-pi5-gpio-dkms-feasibility-contract.md)
@@ -144,6 +144,15 @@ and PWM rather than own them. They cannot silently satisfy the product
 contract: proceeding with that alternative requires evidence of behavioral
 equivalence and an explicit product-contract interpretation or coordinated
 amendment. Neither strategy is currently available for live output.
+
+Phase L1C's [feasibility record](../research/phase-l1c-faithful-dither-feasibility.md)
+and [adversarial assessment](../reviews/phase-l1c-adversarial-assessment.md)
+close this supported-interface investigation with a negative result.
+Separately configured BCM DMAengine descriptors can capture different
+destinations, but the provider starts successors through the completion
+interrupt/software path rather than hardware-linking one PWM-DREQ-paced ring.
+The dither capability must remain unavailable unless a later reviewed
+stock-kernel interface closes every ownership and transaction-shape gap.
 
 ## 6. Component architecture
 

@@ -24,6 +24,7 @@ independent clean-room creation of the common infrastructure.
 | `WsprryPi/WSPR-Transmitter` | `747db7e5f8b857c432eb96b05e74944de6b58940` | Legacy BCM mailbox/DMA/PWM/GPCLK behavior and tests. |
 | `WsprryPi/Mailbox` | `73943ec32448715a098b784368b74b6e315c2fcc` | Legacy allocation and mapping dependency to remove. |
 | Raspberry Pi Linux | `rpi-6.12.y` at `f7b06ac140e17a0e6d30fcc9ddeebc0e60943cea` | Phase L1B stock `clk-bcm2835`, BCM DMAengine, PWM, pinctrl, sound, configuration, device-tree, timing, and lifetime interface evidence. This source identity is not build or target qualification. |
+| `wspr4` stock kernel | Pi 4/BCM2711, Debian package `1:6.18.39-1+rpt1`, kernel `6.18.39+rpt-rpi-v8`, inspected 2026-08-14 | Phase L1C read-only corroboration of configuration, DT identity, and live BCM DMA provider symbols. No source, build, runtime-operation, cleanup, timing, or RF qualification is inferred. |
 
 Inspection identities show what was reviewed, not qualification.
 

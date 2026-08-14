@@ -28,7 +28,10 @@ availability, and independence require exact evidence on each supported family.
 - `pwm-dreq-dither`: high-rate adjacent-divider dithering and the primary
   favorable-path feasibility question. This remains unavailable until exported
   and exclusively owned stock-kernel DMA/PWM facilities prove the legacy
-  alternating PWM-FIFO/GP0DIV behavior.
+  alternating PWM-FIFO/GP0DIV behavior. Phase L1C verified that separately
+  configured descriptors do not suffice because the BCM provider starts each
+  successor from its completion interrupt instead of hardware-linking one
+  continuous paced ring.
 - `static-divider`: common-clock rate transitions with no direct CPRMAN, DMA,
   PWM, mailbox, or `/dev/mem` access. This is a bounded alternative only; it
   cannot replace the product criteria without behavioral-equivalence evidence
