@@ -61,11 +61,12 @@ Capabilities separately report WSPR submission, general events, stop/drain,
 stable state, route identity, compatibility identity, cleanup-fault latching,
 live eligibility, static-divider execution, and dithered-divider execution.
 The V1 limits are 4 tones, 162 WSPR symbols, 512 general
-events, a 66,792-entry maximum dithering period, 12 fractional bits, fixed tick
+events, a 66,792-entry maximum dithering period, 12 fractional bits, dither tick
 divider 511, 1 ns minimum event duration, 120 s maximum event duration, and
 120 s maximum request duration. Each tone is a lower/upper Q12 divider pair
 with bounded counts. Static execution uses one lower-divider transition and no
-upper count; dithered execution uses both adjacent dividers. These are
+upper count and reports tick divider 0; dithered execution uses both adjacent
+dividers and tick divider 511. These are
 acceptance ceilings, not evidence that either hardware execution strategy
 exists.
 

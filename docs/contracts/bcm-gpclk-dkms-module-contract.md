@@ -2,20 +2,22 @@
 
 # BCM GPCLK DKMS module engineering contract
 
-Status: Phase 1 architectural authority
+Status: architectural authority; product Phase L1 feasibility incomplete
 Project: [`WsprryPi/BCM283x_2711-GPCLK-DKMS`](https://github.com/WsprryPi/BCM283x_2711-GPCLK-DKMS)
-Product tracker: [`WsprryPi/WsprryPi#412`](https://github.com/WsprryPi/WsprryPi/issues/412)
-Product context: issue 412 and the sibling RP1 module establish the stock-kernel,
-DKMS, fail-closed, and tight-seam direction; this document specializes that
-direction for BCM283x/BCM2711 hardware.
+Product tracker: [`WsprryPi/WsprryPi#413`](https://github.com/WsprryPi/WsprryPi/issues/413)
+Product contract: [Pre-Pi 5 GPIO DKMS Feasibility Contract at `440628a`](https://github.com/WsprryPi/WsprryPi/blob/440628a97fd12b0743c3e34db1879c46a00295c4/docs/research/pre-pi5-gpio-dkms-feasibility-contract.md)
+Shared precedent: issue 412 and `RP1-GPCLK-DKMS` supply lifecycle, UAPI,
+compatibility, and fail-closed patterns only; they are not BCM product
+authority and do not supply BCM hardware facts.
 
 ## 1. Purpose and authority
 
-This document translates the WsprryPi product contract into the engineering,
+This document translates the immutable WsprryPi Pre-Pi 5 product contract into the engineering,
 licensing, release, and evidence contract for the standalone kernel-module
 project. It governs implementation inside `BCM283x_2711-GPCLK-DKMS`.
 
-The WsprryPi contract remains authoritative for application behavior,
+The WsprryPi product contract remains authoritative for feasibility and
+adoption criteria, application behavior,
 operator-facing policy, integration, and product qualification. This document
 is authoritative for module internals, the canonical UAPI, DKMS packaging,
 overlays, module compatibility metadata, and module release artifacts. If the
@@ -129,11 +131,19 @@ Specifically:
 - direct-MMIO software can bypass common-clock, pinctrl, and DMAengine
   arbitration.
 
-The first feasibility strategy is therefore finite static-divider transitions
-through supported common-clock operations. High-rate PWM-DREQ divider
-dithering remains unavailable until an exported, exclusively owned stock-kernel
-path is demonstrated. The module must reject every conflict it can observe and
-must never claim that a clean run proves the absence of competing software.
+The product contract requires a favorable adoption path to acquire suitable
+DMA through a kernel ownership interface, obtain defensibly isolated PWM
+pacing, coordinate GPCLK0, and preserve required waveform behavior. The
+faithful PWM-DREQ divider-dither path is therefore the primary feasibility
+question and remains unavailable until an exported, exclusively owned
+stock-kernel path is demonstrated.
+
+Finite static-divider transitions through supported common-clock operations
+remain a bounded alternative to investigate because they could eliminate DMA
+and PWM rather than own them. They cannot silently satisfy the product
+contract: proceeding with that alternative requires evidence of behavioral
+equivalence and an explicit product-contract interpretation or coordinated
+amendment. Neither strategy is currently available for live output.
 
 ## 6. Component architecture
 
@@ -143,10 +153,11 @@ WsprryPi planner and scheduler
       bounded versioned UAPI
              |
      BCM283x_2711-GPCLK-DKMS module
-             |          |
-          pinctrl   common-clock
-                         |
-                stock clk-bcm2835 GPCLK0
+        |          |          |
+     pinctrl   common-clock   DMA/PWM
+                    |          |
+             stock GPCLK0   required only for the
+                            faithful dither strategy
 ```
 
 The module owns:
@@ -173,7 +184,7 @@ compatibility identity. Visibility in one kernel build does not make an
 internal symbol a product contract. Kprobes and private-symbol discovery may
 inform bounded research but are rejected as production dependencies.
 
-The static-divider module must:
+If the conditional static-divider alternative is implemented, it must:
 
 1. parse and validate its clock phandle and arguments;
 2. require an allowlisted `brcm,bcm2835-cprman` or
@@ -200,8 +211,10 @@ BCM_GPCLK_ROUTE_GPIO4  = 1
 BCM_GPCLK_ROUTE_GPIO20 = 2
 ```
 
-The numeric values remain proposed until the canonical UAPI is reviewed and
-frozen. Once released, they are additive and must not be repurposed.
+Decision 0002 and the canonical V1 UAPI freeze these numeric administrative
+identities. They are additive and must not be repurposed. Freezing GPIO20's
+identity does not implement its pinmux, overlay, availability, compatibility,
+or qualification.
 
 Requirements:
 
@@ -216,9 +229,9 @@ Requirements:
 - GPIO4 and GPIO20 have independent compatibility and qualification records.
 
 The preferred boundary is one selected route per boot/admin overlay, exposing
-only that route's pinctrl mapping. GPIO4 is the Phase 2 feasibility route.
-GPIO20 enters during Phase 3, after GPIO4 feasibility and before interfaces,
-overlays, manifests, installation, or documentation are frozen.
+only that route's pinctrl mapping. GPIO4 is the initial L1/L2 feasibility route.
+GPIO20 implementation is a later, independently gated route task; its already
+frozen numeric identity does not imply availability or qualification.
 
 ## 9. UAPI contract
 
@@ -373,11 +386,11 @@ evidence identity.
 The authoritative sequence is maintained in the repository's
 [phased plan](./phased-plan.md):
 
-1. contract and feasibility design;
-2. GPIO4 clock-disabled prototype;
-3. GPIO20 injection before interface freeze;
-4. timing and separately controlled live qualification; and
-5. packaging and operator enablement.
+1. L1 research and feasibility decision;
+2. L2 offline prototype and deterministic tests;
+3. L3 clock-disabled target loading and lifecycle evidence;
+4. L4 controlled timing, waveform, cleanup, and RF qualification; and
+5. L5 migration, packaging, rollback, and operator enablement.
 
 Offline work may implement portions of later phases but cannot close a target
 gate without its required target evidence. Module binding requires explicit
@@ -422,17 +435,28 @@ not qualify untested hardware behavior.
 
 ## 18. Next implementation gate
 
-The next authorized slice should be offline-only Phase 2 foundation work:
+The next actual slice is product Phase L1 source and kernel-interface
+feasibility research. It must remain offline and read-only with respect to
+targets and must:
 
-- route-neutral source layout;
-- additive canonical UAPI and capability contract;
-- GPLv2/MIT SPDX enforcement and provenance checks;
-- tagged-release compatibility-manifest schema;
-- automated UAPI identity verification for the userspace consumer;
-- exported-kernel-API adapter boundaries;
-- portable lifecycle and validation tests;
-- representative kernel-header builds; and
-- a clock-disabled target test plan.
+- decompose every legacy DMA0, PWM, GPCLK0, GPIO, pad, mailbox, and cleanup
+  operation;
+- identify exact exported DMAengine, PWM, pinctrl, common-clock, coherent-DMA,
+  timer/work, and lifetime mechanisms for BCM2835, BCM2836, BCM2837, and
+  BCM2711 on supported 32-bit and 64-bit kernels;
+- classify ownership strength and conflicts for each resource, including
+  `snd_bcm2835` and other PWM/audio consumers;
+- determine whether an exported interface can reproduce the alternating
+  PWM-FIFO/GP0DIV pacing path without broad uncoordinated register access;
+- calculate static-divider frequency and timing error across intended modes as
+  a separately labeled alternative, without treating it as adopted;
+- build the inert skeleton against explicitly identified representative local
+  kernel headers when available; and
+- produce an evidence-backed `Adopt`, `Adopt for selected platforms`, `Retain
+  as experimental`, or `Reject` feasibility recommendation per platform.
 
-It stops before DKMS installation, module loading, binding, overlay application,
-target system changes, GPIO operation, transmission, or RF activity.
+The L1 exit gate is at least one credible stock-kernel design that could
+materially reduce direct peripheral access while preserving required behavior.
+This slice stops before functional resource acquisition, DKMS installation,
+module loading or binding, overlay application, target-system changes, GPIO or
+clock output, transmission, or RF activity.

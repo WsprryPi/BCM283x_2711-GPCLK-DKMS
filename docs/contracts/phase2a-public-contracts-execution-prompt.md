@@ -2,6 +2,9 @@
 
 # Phase 2A public-contracts and source-skeleton execution prompt
 
+Status: historical completed offline slice. It established declarations used
+by future L2 work but did not close product phase L1 or L2.
+
 ## Role and outcome
 
 Act as the public-interface architect, kernel build maintainer, and adversarial

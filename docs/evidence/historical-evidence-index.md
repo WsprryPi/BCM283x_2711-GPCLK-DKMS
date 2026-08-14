@@ -25,9 +25,11 @@ The WsprryPi parent was inspected at
 ## Required new evidence
 
 The project still requires exact stock-kernel header builds; authoritative
-clock/pinctrl identity; static-divider error and timing measurements;
-clock-disabled bind, process-death, unbind, and cleanup evidence; signing and
-DKMS lifecycle evidence; and independent route/mode/RF qualification.
+clock, DMA, PWM, and pinctrl identities; a feasibility determination for
+faithful kernel-owned dithering; static-divider error and timing measurements
+for the conditional alternative; clock-disabled bind, process-death, unbind,
+and cleanup evidence; signing and DKMS lifecycle evidence; and independent
+route/mode/RF qualification.
 
 Nothing in this index qualifies a DKMS build, module load, GPIO route, timing,
 installation, update survival, coexistence, or RF output.

@@ -2,6 +2,10 @@
 
 # Phase 2 evidence-intake execution prompt
 
+Status: historical execution record completed before repository initialization;
+it is not the current product-phase gate. Later frozen decisions and the
+issue 413 product contract supersede its then-open assumptions.
+
 ## Role
 
 Act as the engineering archivist and adversarial kernel-module architect for
@@ -15,7 +19,8 @@ Read and follow, in order:
 1. the repository `AGENTS.md`;
 2. `docs/contracts/bcm-gpclk-dkms-module-contract.md`;
 3. `docs/contracts/phased-plan.md`;
-4. the immutable WsprryPi stock-kernel DKMS product contract; and
+4. the immutable WsprryPi Pre-Pi 5 GPIO DKMS Feasibility Contract linked from
+   the module contract and tracked by WsprryPi issue 413; and
 5. the exact historical WsprryPi BCM283x/BCM2711 artifacts identified during this work.
 
 The module contract governs this repository. The WsprryPi product contract
@@ -149,8 +154,8 @@ Pass only when:
 - compatibility evidence and unknowns are separated;
 - custom-kernel material is clearly historical rather than a product
   dependency;
-- GPIO20 remains possible at the Phase 3 boundary;
+- GPIO20 remained possible for later independent implementation;
 - an adversarial pass reports no uncorrected objective failure;
 - any material design decision is returned to the owner; and
-- Git remains uninitialized and no hardware or external repository state was
-  changed.
+- the execution made no hardware or external repository changes and left Git
+  uninitialized at that historical gate.

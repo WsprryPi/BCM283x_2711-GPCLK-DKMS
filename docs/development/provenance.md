@@ -54,5 +54,6 @@ The UAPI, schema, Kbuild/source skeleton, tests, and documentation were adapted
 from the sibling Phase 2A infrastructure and renamed for this project. The
 kernel skeleton remains inert and contains no BCM hardware implementation.
 BCM-specific values presently declared—12 fractional bits, ioctl namespace,
-provider identities, SoC identities, and static-divider-first policy—were added
-during this preparation and remain subject to the repository's phase gates.
+provider identities, SoC identities, and separate static/dither capabilities—
+were added during this preparation and remain subject to the repository's phase
+gates and the issue 413 product feasibility contract.

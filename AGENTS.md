@@ -24,6 +24,10 @@ These instructions apply to the entire project unless a more specific nested
 
 - Read `docs/contracts/bcm-gpclk-dkms-module-contract.md` before architecture,
   implementation, packaging, compatibility, installation, or target work.
+- Treat [`WsprryPi/WsprryPi#413`](https://github.com/WsprryPi/WsprryPi/issues/413)
+  and the immutable WsprryPi Pre-Pi 5 GPIO DKMS Feasibility Contract linked by
+  the module contract as product authority. Issue 412 and the RP1 project are
+  shared lifecycle/UAPI precedent only.
 - This repository owns the BCM283x/BCM2711 kernel module, canonical UAPI, device-tree
   overlays, DKMS packaging, compatibility metadata, module lifecycle tooling,
   and module-specific tests and releases.
@@ -83,10 +87,13 @@ build.
   physical transmitter backend.
 - Treat the stock `clk-bcm2835` provider as authoritative for normal clock
   operations. Do not claim that a DKMS consumer owns its private register lock.
-- Prefer a static-divider common-clock implementation for the first feasibility
-  slice. The legacy PWM-DREQ/direct-divider dither ring is not available through
-  a demonstrated exported DMAengine interface and must remain unavailable until
-  an exact stock-kernel ownership path is proven.
+- Test the product contract's favorable path first: kernel-owned DMA pacing,
+  defensibly isolated PWM, pinctrl, and GPCLK common-clock control while
+  preserving the qualified waveform. Keep that dither strategy unavailable
+  until an exact stock-kernel ownership path is proven. A static-divider
+  common-clock strategy is only a bounded alternative and cannot satisfy the
+  product contract without behavioral-equivalence evidence and an explicit
+  product-contract interpretation or amendment.
 - Derive and validate resources from device tree and exported kernel APIs. Do
   not make fixed physical addresses or opportunistic internal symbols product
   contracts.

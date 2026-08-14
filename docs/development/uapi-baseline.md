@@ -4,11 +4,12 @@
 
 ## Status
 
-This records historical semantics for continuity. The project has decided to
-start a clean DKMS UAPI; see
-[Decision 0001](decisions/0001-clean-dkms-uapi.md). This document does not yet
-freeze filenames, ioctl numbers, layouts, device-node names, route values, or
-the new ABI version.
+This records historical semantics for continuity. The project subsequently
+started and froze a clean DKMS UAPI; see
+[Decision 0001](decisions/0001-clean-dkms-uapi.md),
+[Decision 0002](decisions/0002-phase2a-public-contracts.md), and the canonical
+[UAPI V1 contract](../contracts/uapi-v1.md). The historical intake statements
+below do not override those later decisions.
 
 The compared source is
 [`bcm_gpclk_uapi.h` at `fe8a03b`](https://github.com/WsprryPi/WSPR-Transmitter/blob/fe8a03b17a817175553968f91508fccd48c78bdf/src/bcm_gpclk_uapi.h).
@@ -78,13 +79,14 @@ must not remux an arbitrary GPIO through the UAPI.
 - Design route and capability negotiation before freezing the first public
   ABI.
 
-## Decisions intentionally not frozen
+## Historical decision points and current disposition
 
-| Decision | Considerations | Latest safe decision point |
-| --- | --- | --- |
-| Capability query shape | Sized ioctl extensions versus read-only sysfs plus ioctls. | Phase 2 UAPI design. |
-| Device-node and module names | Historical `/dev/bcm-gpclk0` versus project-specific naming. | Before Kbuild, misc-device registration, packaging, and docs. |
-| Route values | Proposed GPIO4=1/GPIO20=2 versus namespaced capabilities. | Before first public ABI. |
-| Structure extensibility | Exact sizes by version versus minimum-size negotiation. | Before first public ABI. |
+| Decision | Current disposition |
+| --- | --- |
+| Capability query shape | Frozen as a bounded query ioctl in UAPI V1. |
+| Device-node and module names | Frozen by Decision 0002 and the UAPI contract. |
+| Route values | Frozen as invalid=0, GPIO4=1, and GPIO20=2. |
+| Structure extensibility | Frozen V1 sizes; additive growth requires new ioctls/structures. |
 
-Implementation must not infer the remaining choices from the old header.
+Implementation must use the canonical contract rather than infer choices from
+the old header.

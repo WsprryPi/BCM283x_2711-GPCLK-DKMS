@@ -6,6 +6,9 @@ Date: 2026-08-14
 Scope: public contracts and inert source skeleton only
 Result: pass for the offline evidence examined after four correction cycles
 
+This historical pass applies only to the Phase 2A declarations and inert
+source skeleton. It does not close product phase L1 or L2 under issue 413.
+
 ## Assessment method
 
 The assessment attempted to falsify the Phase 2A execution prompt, module

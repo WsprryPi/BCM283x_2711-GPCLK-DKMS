@@ -38,10 +38,10 @@ This project will own:
 - kernel-header, lifecycle, static-contract, and target safety tests; and
 - tagged source releases with checksums.
 
-The initial feasibility route is GPIO4. GPIO20 will be introduced as a separate
-allowlisted route after GPIO4 proves the stock-kernel path and before route,
-UAPI, packaging, or operator contracts are frozen. Neither route inherits the
-other's qualification.
+The initial feasibility route is GPIO4. GPIO20 is a separate allowlisted route
+whose numeric UAPI identity is already frozen, but whose pinctrl implementation,
+availability, compatibility, and qualification remain future work. Neither
+route inherits the other's qualification.
 
 ## Project boundary
 
@@ -57,11 +57,17 @@ The projects coordinate through tagged artifacts, a canonical UAPI, explicit
 compatibility manifests, and cross-repository checks. WsprryPi must not build
 from this project's moving default branch.
 
-See the [module engineering contract](docs/contracts/bcm-gpclk-dkms-module-contract.md)
-and the product tracker in
-[`WsprryPi/WsprryPi#412`](https://github.com/WsprryPi/WsprryPi/issues/412).
+See the [module engineering contract](docs/contracts/bcm-gpclk-dkms-module-contract.md),
+the BCM product tracker in
+[`WsprryPi/WsprryPi#413`](https://github.com/WsprryPi/WsprryPi/issues/413), and
+the immutable WsprryPi
+[Pre-Pi 5 GPIO DKMS Feasibility Contract](https://github.com/WsprryPi/WsprryPi/blob/440628a97fd12b0743c3e34db1879c46a00295c4/docs/research/pre-pi5-gpio-dkms-feasibility-contract.md).
+Issue #412 and `RP1-GPCLK-DKMS` are shared design precedent, not the BCM
+product authority.
 
-Phase 2 preparation is documented in the
+Product phase L1 feasibility research remains in progress. Offline Phase 2A
+declarations provide part of the future L2 foundation but do not close either
+L1 or L2. That preparation is documented in the
 [historical evidence index](docs/evidence/historical-evidence-index.md),
 [source provenance policy](docs/development/provenance.md),
 [UAPI conceptual baseline](docs/development/uapi-baseline.md),

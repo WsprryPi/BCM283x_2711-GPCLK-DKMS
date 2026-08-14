@@ -3,159 +3,126 @@
 # BCM283x/BCM2711 stock-kernel DKMS phased plan
 
 Date established: 2026-08-14
-Foundation source: sibling `WsprryPi/RP1-GPCLK-DKMS` phase discipline
-Current authority: execution sequence subordinate to the
-[module engineering contract](bcm-gpclk-dkms-module-contract.md)
+Product authority: WsprryPi issue 413 and the immutable
+[Pre-Pi 5 GPIO DKMS Feasibility Contract](https://github.com/WsprryPi/WsprryPi/blob/440628a97fd12b0743c3e34db1879c46a00295c4/docs/research/pre-pi5-gpio-dkms-feasibility-contract.md)
+Module authority: [engineering contract](bcm-gpclk-dkms-module-contract.md)
 
-This plan adapts the sibling RP1 project's gated execution discipline to the
-BCM feasibility result. Kernel-module work occurs in
-`WsprryPi/BCM283x_2711-GPCLK-DKMS`; application integration and product qualification
-remain in their owning WsprryPi repositories.
+This plan maps repository work directly to product phases L1-L5. The sibling
+RP1 project supplies reusable phase discipline only; BCM resources, behavior,
+and evidence remain independent.
 
-## Durable decision
+## Durable decision rule
 
-Reject a custom-maintained Raspberry Pi kernel as the product architecture.
-Pursue a stock-kernel-compatible, out-of-tree BCM provider module distributed
-as source and built locally through DKMS. Treat DKMS build success as build
-compatibility only, never as hardware, timing, cleanup, RF, or coexistence
-qualification.
+Reject a maintained custom kernel and any silent `/dev/mem` fallback. Proceed
+beyond feasibility only if a stock-kernel module materially improves ownership,
+failure isolation, cleanup, and security while preserving required legacy
+behavior. A build is never runtime or RF qualification.
 
-The stock-kernel design cannot reproduce the legacy raw-hardware ownership
-model safely merely by moving it into a module. Common-clock exclusive-rate
-protection does not grant sole ownership of clock enable state, direct divider
-writes bypass the stock clock driver's lock, and the exported DMAengine
-interfaces have not been shown to reproduce the alternating PWM-FIFO/GP0DIV
-ring.
-Support must be explicit opt-in, fail closed on unknown or incompatible
-combinations, and place documented dedicated-host and cohabitation
-responsibility on the operator.
+The faithful candidate must prove DMAengine allocation, defensibly isolated PWM
+pacing, common-clock GPCLK0 coordination, pinctrl ownership, bounded divider
+sequencing, and safe cleanup. A static-divider alternative may be researched,
+but it cannot replace these product criteria without behavioral-equivalence
+evidence and an explicit product-contract interpretation or amendment.
 
-## Phase 1 - Contract and feasibility design
+## Phase L1 - Source and kernel-interface feasibility
 
-Status: complete when the project foundation and both corollary contracts have
-passed review. No module behavior is implemented by this phase.
+Status: **in progress**.
 
-- Preserve the existing bounded userspace/provider UAPI concepts where
-  feasible.
-- Define compatibility states: `Qualified`, `Experimental`,
-  `Compatible-unqualified`, `Unavailable`, and `Rejected`.
-- Keep names, APIs, structures, diagnostics, and configuration route-neutral.
-- Model allowlisted routes rather than accepting arbitrary GPIO numbers.
-- Reserve GPIO4 and GPIO20 as eventual explicit routes without implementing
-  GPIO20 yet.
-- Define rollback, uninstall, signing, kernel-update, and fail-closed behavior.
-- Establish repository ownership, licensing, UAPI authority, artifact identity,
-  and release ordering.
+Completed evidence:
 
-Exit gate: no custom-kernel dependency remains; interfaces do not embed GPIO4
-in a way that forces later migration; repository and licensing boundaries are
-explicit; and adversarial review finds no unresolved architectural blocker.
+- repository, licensing, provenance, compatibility-state, and ownership
+  boundaries exist;
+- the legacy mailbox/DMA0/PWM/GPCLK0 path and the alternating-destination
+  DMAengine gap are identified;
+- the canonical UAPI can distinguish static and dithered execution; and
+- custom-kernel, raw-MMIO, arbitrary-route, and automatic-fallback production
+  dependencies are rejected.
 
-## Phase 2 - GPIO4 clock-disabled prototype
+Remaining work:
 
-- Build an out-of-tree module against explicitly identified representative
-  kernel headers and prepare it for DKMS integration.
-- Use pinctrl for GPIO4 routing and supported common-clock APIs for GPCLK0
-  preparation, static rate transitions, and balanced enable/disable.
-- Prove whether finite static-divider transitions meet frequency and timing
-  requirements. Keep PWM-DREQ divider dithering unavailable unless a separate
-  exported-API ownership proof succeeds.
-- Keep live output disabled.
-- Prove source-level UAPI validation, ownership, lifetime, cancellation, stale
-  callback, and partial-acquisition cleanup offline.
-- Under separately authorized clock-disabled target administration, prove bind,
-  unbind, process-death cleanup, unload constraints, conflict behavior,
-  signing, and failed-kernel-update behavior.
+- map every legacy register operation and cleanup action to exact exported
+  kernel mechanisms;
+- classify DMA, PWM/DREQ, clocks, pinctrl, coherent memory, sound, lifetime,
+  and direct-MMIO interference by SoC and kernel architecture;
+- establish whether faithful PWM-paced execution is credible on at least one
+  platform;
+- quantify the static-divider alternative without treating it as adopted; and
+- record explicit unsupported assumptions and a per-platform feasibility
+  recommendation.
 
-Exit gate: every GPIO4 clock-disabled safety and lifecycle test passes on the
-exact target. Compilation alone does not satisfy the gate.
+Exit gate: at least one credible stock-kernel design could materially reduce
+direct peripheral access while preserving required transmission behavior.
 
-## Phase 3 - GPIO20 injection before interface freeze
+## Phase L2 - Offline contract prototype
 
-This is the deliberate point to add GPIO20: after the central GPIO4
-stock-kernel feasibility result is known, but before freezing the UAPI, overlay
-format, compatibility manifest, installer configuration, persisted selector,
-or operator documentation.
+Status: **partial declarations only; gate not passed**.
 
-- Verify GPIO20's authoritative BCM283x/BCM2711 pinmux, GPCLK routing, electrical
-  capability, and device-tree representation.
-- Add GPIO20 as a second allowlisted pinctrl-backed route using proven backend
-  machinery.
-- Reject unsupported and arbitrary GPIO selections.
-- Confirm that selecting one route leaves the other safe and unclaimed.
-- Keep GPIO20 compatibility and qualification distinct from GPIO4.
+Phase 2A already provides the canonical UAPI declaration, compatibility schema,
+inert source seams, licensing checks, identity lock, and host ABI tests. It does
+not provide functional validation/lifetime behavior, `dkms.conf`, overlays, a
+device endpoint, representative kernel-header build evidence, or proof that all
+required mechanisms exist.
 
-Exit gate: both routes pass independent clock-disabled selection, conflict,
-cleanup, cancellation, mismatch, and safe-state tests, including repeated
-administrative route changes.
+After L1 passes, L2 may implement offline validation/lifecycle logic, build
+against representative identified headers, define every partial-acquisition
+cleanup path, and prepare a GPIO4-only clock-disabled test plan.
 
-## Phase 4 - Timing and controlled live-output qualification
+Exit gate: representative builds and deterministic offline tests pass, and no
+design depends on an unidentified or unavailable kernel mechanism.
 
-This phase requires separately authorized target GPIO and RF operation.
+## Phase L3 - Clock-disabled target feasibility
 
-- Measure scheduled common-clock enable/disable latency and jitter.
-- Validate static-divider transition timing, rate error, and clock restoration.
-- If a dither strategy has separately passed its feasibility gate, validate
-  DMA sequencing and neighboring-register integrity as an independent path.
-- Exercise initially enabled clocks and competing cooperative consumers; reject
-  unsafe startup.
-- Perform bounded live qualification independently for GPIO4 and GPIO20.
-- Record exact Pi model, kernel, device tree, overlay, route, drive, frequency,
-  mode, module artifact, UAPI, and evidence identity.
-- Qualify each supported transmission mode separately.
+Status: **not started**.
 
-Exit gate: every advertised route and mode has independent timing, cleanup,
-recovery, and RF evidence. Do not generalize across routes or kernels.
+Requires separately authorized administrative target access. Bind and exercise
+resource acquisition/release with output disabled; test conflicts, process
+death, cancellation, unbind, unload, failure injection, recovery, and unrelated
+resource preservation separately for each platform and route candidate.
 
-## Phase 5 - Packaging and operator enablement
+Exit gate: exact target resource, cleanup, and repeatability evidence passes.
 
-- Distribute source, Kbuild files, `dkms.conf`, tightly scoped overlays,
-  compatibility metadata, diagnostics, signing guidance, rollback, removal,
-  provenance, and operator warnings.
-- Consume tagged, checksummed releases through an explicit WsprryPi
-  compatibility manifest; never consume a moving branch.
-- Default new and rebuilt installations to no live output unless the exact
-  combination is qualified or an administrator explicitly enrolls in
-  `Experimental` operation.
-- Make the device node restrictive and require explicit administrator
-  acceptance of dedicated-host and software-cohabitation responsibilities.
-- On kernel updates, rebuild through DKMS but demote unknown combinations to
-  `Compatible-unqualified` or `Unavailable`.
-- Never fall back to `/dev/mem`, a custom kernel, or another physical backend.
+## Phase L4 - Controlled timing qualification
 
-Exit gate: installation, update, downgrade, removal, signing, and failure
-recovery pass on representative target systems without weakening compatibility
-or qualification boundaries.
+Status: **not started**.
+
+Requires separately authorized GPIO and measurement/RF activity. Compare
+divider cadence, timing, jitter, gating, cancellation, cleanup, route behavior,
+and every supported mode against the qualified legacy backend. GPIO4 and GPIO20
+remain independent.
+
+Exit gate: each advertised platform, route, and mode is behaviorally equivalent
+within explicit limits and has exact cleanup, recovery, timing, and RF evidence.
+
+## Phase L5 - Migration and packaging
+
+Status: **not started**.
+
+Implement DKMS source packaging, signing, update/downgrade/removal/rollback,
+tagged artifacts, manifests, WsprryPi integration, operator documentation, and
+an explicit migration policy. Preserve the legacy backend until the applicable
+adoption gate passes. Unknown updates demote to `Compatible-unqualified` or
+`Unavailable`; no failure selects another physical backend automatically.
+
+Exit gate: installation and migration do not weaken safety or strand supported
+operators.
 
 ## Hardware-control boundary
 
-| Phase | No BCM283x/BCM2711 Pi access | BCM283x/BCM2711 administration with output disabled |
-| --- | --- | --- |
-| 1 - Contract and feasibility | Complete | Complete |
-| 2 - GPIO4 clock-disabled prototype | Partial implementation only | Completable with exact target evidence |
-| 3 - GPIO20 before interface freeze | Partial implementation only | Completable with exact target evidence |
-| 4 - Controlled live qualification | Not completable | Not completable |
-| 5 - Packaging and enablement | Partial implementation only | Mostly; representative lifecycle systems remain required |
+| Phase | Offline host work | Target administration, output disabled | GPIO/RF operation |
+| --- | --- | --- | --- |
+| L1 | Allowed when authorized | Not required | Prohibited |
+| L2 | Allowed when authorized | Not required | Prohibited |
+| L3 | Partial only | Separately authorized | Prohibited |
+| L4 | Not sufficient | Not sufficient | Separately authorized |
+| L5 | Partial only | Representative lifecycle authorization required | Only for explicit requalification |
 
-Module binding and every target-Pi operation require explicit authorization,
-even when output remains disabled. Clock-disabled administration is distinct
-from live GPIO and RF authorization.
+## Persistent cautions
 
-## Persistent non-goals and cautions
-
-- No WsprryPi-maintained custom kernel.
-- No claim of complete exclusion against direct-MMIO software.
+- No custom kernel or raw-MMIO production fallback.
 - No assumption that exclusive-rate APIs lease clock enable state.
-- No assumption that the stock DMAengine API can reproduce the legacy
-  alternating-destination ring.
-- No qualification inherited from DKMS compilation.
-- No GPIO20 support or qualification inferred from GPIO4 results.
-- No arbitrary GPIO selector.
-- No automatic physical-backend fallback.
+- No assumption that DMAengine reproduces the legacy alternating-destination
+  ring.
+- No inference across SoCs, architectures, kernels, routes, or modes.
+- No qualification from compilation.
+- No GPIO20 availability inferred from its frozen numeric identity.
 - No live hardware or RF work without separately bounded authorization.
-
-## Provenance
-
-This document was established for this module project on 2026-08-14. Its phase
-discipline is adapted from the sibling RP1 project, while its hardware and
-execution-strategy gates are BCM-specific.

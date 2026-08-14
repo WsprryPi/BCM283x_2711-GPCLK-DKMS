@@ -19,17 +19,20 @@ The expected stock common-clock providers are `brcm,bcm2835-cprman` and
 clock argument are requirements to verify against the exact target device tree
 and kernel; they are not sufficient compatibility evidence by themselves.
 
-GPIO4 is the initial route. GPIO20 remains a separate proposed route whose
-pinmux, safe states, drive behavior, and independence require exact evidence on
-each supported family.
+GPIO4 is the initial feasibility route. GPIO20 has a separate frozen numeric
+UAPI identity, but its pinmux implementation, safe states, drive behavior,
+availability, and independence require exact evidence on each supported family.
 
 ## Execution strategies
 
+- `pwm-dreq-dither`: high-rate adjacent-divider dithering and the primary
+  favorable-path feasibility question. This remains unavailable until exported
+  and exclusively owned stock-kernel DMA/PWM facilities prove the legacy
+  alternating PWM-FIFO/GP0DIV behavior.
 - `static-divider`: common-clock rate transitions with no direct CPRMAN, DMA,
-  PWM, mailbox, or `/dev/mem` access. This is the first feasibility strategy.
-- `pwm-dreq-dither`: high-rate adjacent-divider dithering. This remains
-  unavailable until an exported and exclusively owned stock-kernel path proves
-  the legacy alternating PWM-FIFO/GP0DIV behavior.
+  PWM, mailbox, or `/dev/mem` access. This is a bounded alternative only; it
+  cannot replace the product criteria without behavioral-equivalence evidence
+  and explicit product-contract authority.
 
 An identity records the strategy and parent clock rate. Evidence from one
 strategy never qualifies the other.
