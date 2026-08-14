@@ -32,6 +32,10 @@ Completed evidence:
 
 - repository, licensing, provenance, compatibility-state, and ownership
   boundaries exist;
+- [Phase L1A](phase-l1a-legacy-operation-decomposition-prompt.md) decomposes the
+  immutable legacy backend operation-by-operation, with the
+  [execution record](../research/phase-l1a-legacy-operation-decomposition.md)
+  and [adversarial assessment](../reviews/phase-l1a-adversarial-assessment.md);
 - the legacy mailbox/DMA0/PWM/GPCLK0 path and the alternating-destination
   DMAengine gap are identified;
 - the canonical UAPI can distinguish static and dithered execution; and
@@ -40,7 +44,7 @@ Completed evidence:
 
 Remaining work:
 
-- map every legacy register operation and cleanup action to exact exported
+- map the decomposed legacy operations and cleanup actions to exact exported
   kernel mechanisms;
 - classify DMA, PWM/DREQ, clocks, pinctrl, coherent memory, sound, lifetime,
   and direct-MMIO interference by SoC and kernel architecture;
