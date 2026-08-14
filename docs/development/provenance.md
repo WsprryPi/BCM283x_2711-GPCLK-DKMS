@@ -28,6 +28,11 @@ independent clean-room creation of the common infrastructure.
 
 Inspection identities show what was reviewed, not qualification.
 
+Phase L1D reused the pinned Linux clock-provider source and immutable legacy
+backend only for formulas, provider semantics, and waveform comparison. Its
+frequency table is original deterministic analysis; it copied no kernel or
+legacy implementation code. `wspr4` was not needed or contacted for L1D.
+
 ## Licensing policy
 
 - Infrastructure adapted from the sibling project retains its file-level SPDX

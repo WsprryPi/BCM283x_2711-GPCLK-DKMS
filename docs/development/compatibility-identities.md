@@ -35,7 +35,10 @@ availability, and independence require exact evidence on each supported family.
 - `static-divider`: common-clock rate transitions with no direct CPRMAN, DMA,
   PWM, mailbox, or `/dev/mem` access. This is a bounded alternative only; it
   cannot replace the product criteria without behavioral-equivalence evidence
-  and explicit product-contract authority.
+  and explicit product-contract authority. Phase L1D found that representative
+  20 m WSPR and 5 Hz keyed plans collapse onto one static endpoint under the
+  evaluated nominal parents. A numerically representable lower-frequency plan
+  remains `Conditional` and unqualified rather than available.
 
 An identity records the strategy and parent clock rate. Evidence from one
 strategy never qualifies the other.
@@ -63,7 +66,9 @@ Do not expose raw physical addresses merely for identity reporting.
 - supported stock Raspberry Pi kernel and header ranges;
 - 32-bit and 64-bit build compatibility for each SoC family;
 - actual GPCLK0 parent selection and rate stability;
-- static-divider frequency error and transition jitter by band and mode;
+- static-divider framework-selected parent/rate, transition jitter, output
+  pause/phase, spectral behavior, gating, and differential tone error by band
+  and mode (offline fixed-parent arithmetic alone is not qualification);
 - GPIO4 and GPIO20 pinctrl, drive, conflict, and safe-state behavior;
 - unbind and overlay removal with open descriptors;
 - signing, update, downgrade, rollback, and recovery behavior; and

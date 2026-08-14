@@ -26,8 +26,9 @@ The WsprryPi parent was inspected at
 
 The project still requires exact stock-kernel header builds; authoritative
 clock, DMA, PWM, and pinctrl identities; a feasibility determination for
-faithful kernel-owned dithering; static-divider error and timing measurements
-for the conditional alternative; clock-disabled bind, process-death, unbind,
+faithful kernel-owned dithering; framework and measured static-divider timing,
+phase, spectrum, gating, and differential-frequency evidence for any
+product-authorized conditional alternative; clock-disabled bind, process-death, unbind,
 and cleanup evidence; signing and DKMS lifecycle evidence; and independent
 route/mode/RF qualification.
 

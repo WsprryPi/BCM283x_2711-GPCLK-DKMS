@@ -13,6 +13,7 @@ python3 "$repo_dir/tests/check_manifest.py"
 python3 "$repo_dir/tests/check_inert_skeleton.py"
 python3 "$repo_dir/tests/check_doc_links.py"
 python3 "$repo_dir/tests/check_whitespace.py"
+python3 "$repo_dir/tests/check_l1d_static_divider.py"
 if command -v shellcheck >/dev/null 2>&1; then
     shellcheck "$repo_dir/tests/run-offline-checks.sh"
     echo "shellcheck: PASS"

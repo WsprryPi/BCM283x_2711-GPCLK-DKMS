@@ -45,6 +45,10 @@ Completed evidence:
   complete faithful dither ownership chain, with the
   [execution record](../research/phase-l1c-faithful-dither-feasibility.md) and
   [adversarial assessment](../reviews/phase-l1c-adversarial-assessment.md);
+- [Phase L1D](phase-l1d-static-divider-alternative-prompt.md) quantifies the
+  conditional common-clock-only alternative, with the
+  [execution record](../research/phase-l1d-static-divider-alternative.md) and
+  [adversarial assessment](../reviews/phase-l1d-adversarial-assessment.md);
 - the legacy mailbox/DMA0/PWM/GPCLK0 path and the alternating-destination
   DMAengine gap are identified;
 - the stock PWM API's lack of FIFO/DREQ pacing and whole-peripheral ownership,
@@ -81,9 +85,25 @@ L1C feasibility result:
 - current read-only Pi 4 evidence on `wspr4` corroborates the provider surface
   without promoting compatibility or qualification.
 
+L1D alternative result:
+
+- at 14.097100 MHz all four WSPR tones select one static 12.12 endpoint under
+  the evaluated nominal 500 MHz, 750 MHz, and 54 MHz parents, producing zero
+  realized tone span rather than the required 4.39453125 Hz span;
+- the 14.097050/14.097055 MHz keyed-mode fixture likewise collapses to zero
+  realized shift under those fixed-parent models;
+- lower-frequency fixtures can select distinct static words, but frequency
+  endpoints alone do not establish timing, phase, spectrum, gating, ownership,
+  cleanup, or mode equivalence; and
+- common-clock rate serialization is credible, but rate exclusivity is not an
+  exclusive enable/route lease and sleepable rate changes have no product
+  deadline or phase-continuity contract.
+
 Exit gate: **not passed**. No credible supported-interface design at the pinned
 kernel identity both materially improves ownership and preserves the required
-faithful dither behavior.
+faithful dither behavior. L1D does not promote static division: explicit
+product-contract authority and later behavioral-equivalence evidence remain
+mandatory before it can be considered a product path.
 
 ## Phase L2 - Offline contract prototype
 

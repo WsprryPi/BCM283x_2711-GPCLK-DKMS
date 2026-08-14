@@ -154,6 +154,16 @@ interrupt/software path rather than hardware-linking one PWM-DREQ-paced ring.
 The dither capability must remain unavailable unless a later reviewed
 stock-kernel interface closes every ownership and transaction-shape gap.
 
+Phase L1D's [static-divider analysis](../research/phase-l1d-static-divider-alternative.md)
+and [adversarial assessment](../reviews/phase-l1d-adversarial-assessment.md)
+show that the bounded alternative is not a silent escape from that result. At
+the representative 20 m WSPR center, all four tones collapse to one static
+12.12 endpoint under every evaluated nominal parent; the 5 Hz keyed fixture
+also collapses. Some lower-frequency plans have distinct endpoints, but remain
+behaviorally unqualified. Static capability must remain unavailable for live
+product use until explicit product authority and exact L4 equivalence evidence
+both exist.
+
 ## 6. Component architecture
 
 ```text
