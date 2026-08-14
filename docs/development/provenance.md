@@ -1,0 +1,58 @@
+<!-- SPDX-License-Identifier: MIT -->
+
+# Source provenance and reuse policy
+
+## Foundation origin
+
+The repository foundation was adapted on 2026-08-14 from the local
+`WsprryPi/RP1-GPCLK-DKMS` project snapshot. That sibling repository supplied
+the organizational pattern, licensing policy, bounded UAPI lifecycle model,
+manifest structure, inert kernel skeleton, test harness, phase gates, and
+review discipline. RP1 hardware claims were not intentionally adopted as BCM
+facts; BCM-specific contracts must be independently reviewed and evidenced.
+
+The source snapshot was dirty and included in-progress Phase 2A work. It was
+used read-only and was not modified, staged, or committed by this preparation.
+The destination records this origin so later Git history does not imply an
+independent clean-room creation of the common infrastructure.
+
+## Inspected BCM sources
+
+| Repository | Inspection identity | Use |
+| --- | --- | --- |
+| `WsprryPi/WsprryPi` | `d50dbf9447cdf72e49f8e94278516c6a08313ca6` | Product policy, historical qualification, and integration boundary. |
+| `WsprryPi/WSPR-Transmitter` | `747db7e5f8b857c432eb96b05e74944de6b58940` | Legacy BCM mailbox/DMA/PWM/GPCLK behavior and tests. |
+| `WsprryPi/Mailbox` | `73943ec32448715a098b784368b74b6e315c2fcc` | Legacy allocation and mapping dependency to remove. |
+| Raspberry Pi Linux | `rpi-6.12.y` inspected during 2026-08-14 research | Stock `clk-bcm2835`, BCM DMAengine, and device-tree interface evidence; pin an exact commit before implementation. |
+
+Inspection identities show what was reviewed, not qualification.
+
+## Licensing policy
+
+- Infrastructure adapted from the sibling project retains its file-level SPDX
+  identifiers and common authorship basis.
+- Original kernel-facing work uses `GPL-2.0-only OR MIT`.
+- Original UAPI uses
+  `(GPL-2.0-only WITH Linux-syscall-note) OR MIT`.
+- Independent tools, schemas, fixtures, and documentation use MIT.
+- Linux-derived material retains its upstream license and notices.
+- Legacy WSPR-Transmitter and Mailbox source is reference material; no
+  implementation fragment is copied without recording source path, commit,
+  marking, destination, and resulting license here.
+
+## Safe conceptual reuse
+
+Bounded validation, single ownership, lease-scoped generations, finite work,
+no-successor cancellation, terminal states, compatibility states, manifest
+gating, and adversarial tests may be shared semantically with the RP1 project.
+BCM clock geometry, pinctrl, DMA, timing, cleanup, and qualification are not
+shared facts.
+
+## Current implementation provenance
+
+The UAPI, schema, Kbuild/source skeleton, tests, and documentation were adapted
+from the sibling Phase 2A infrastructure and renamed for this project. The
+kernel skeleton remains inert and contains no BCM hardware implementation.
+BCM-specific values presently declared—12 fractional bits, ioctl namespace,
+provider identities, SoC identities, and static-divider-first policy—were added
+during this preparation and remain subject to the repository's phase gates.

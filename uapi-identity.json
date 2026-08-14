@@ -1,0 +1,6 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "abi": 1,
+  "path": "include/uapi/linux/bcm_gpclk.h",
+  "sha256": "ed2e29c48a4ffc8deee71d575d2e29358c4efe7286fdf4dcea2766a935f9bb67"
+}
