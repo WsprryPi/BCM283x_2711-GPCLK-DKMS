@@ -36,26 +36,37 @@ Completed evidence:
   immutable legacy backend operation-by-operation, with the
   [execution record](../research/phase-l1a-legacy-operation-decomposition.md)
   and [adversarial assessment](../reviews/phase-l1a-adversarial-assessment.md);
+- [Phase L1B](phase-l1b-stock-kernel-api-ownership-mapping-prompt.md) maps those
+  operations to the exported interfaces in pinned Raspberry Pi Linux
+  `f7b06ac1`, with the
+  [execution record](../research/phase-l1b-stock-kernel-api-ownership-mapping.md)
+  and [adversarial assessment](../reviews/phase-l1b-adversarial-assessment.md);
 - the legacy mailbox/DMA0/PWM/GPCLK0 path and the alternating-destination
   DMAengine gap are identified;
+- the stock PWM API's lack of FIFO/DREQ pacing and whole-peripheral ownership,
+  firmware-side `snd_bcm2835` arbitration gap, and GPCLK provider-lock boundary
+  are established;
 - the canonical UAPI can distinguish static and dithered execution; and
 - custom-kernel, raw-MMIO, arbitrary-route, and automatic-fallback production
   dependencies are rejected.
 
-Remaining work:
+L1B feasibility result:
 
-- map the decomposed legacy operations and cleanup actions to exact exported
-  kernel mechanisms;
-- classify DMA, PWM/DREQ, clocks, pinctrl, coherent memory, sound, lifetime,
-  and direct-MMIO interference by SoC and kernel architecture;
-- establish whether faithful PWM-paced execution is credible on at least one
-  platform;
-- quantify the static-divider alternative without treating it as adopted; and
-- record explicit unsupported assumptions and a per-platform feasibility
-  recommendation.
+- faithful PWM-paced execution is unavailable on every evaluated platform
+  because the exported DMAengine preparation paths fix one peripheral address
+  per descriptor and the PWM API exposes neither FIFO/DREQ pacing nor a
+  whole-peripheral lease;
+- direct or DMA GP0DIV writes are rejected because they bypass the
+  `clk-bcm2835` provider's private lock;
+- ordinary static-divider common-clock execution remains conditional and
+  behaviorally unqualified; and
+- the product authority must decide whether to reject/retain the faithful path
+  or explicitly authorize a static-divider interpretation and equivalence
+  study before functional implementation proceeds.
 
-Exit gate: at least one credible stock-kernel design could materially reduce
-direct peripheral access while preserving required transmission behavior.
+Exit gate: **not passed**. No credible supported-interface design at the pinned
+kernel identity both materially improves ownership and preserves the required
+faithful dither behavior.
 
 ## Phase L2 - Offline contract prototype
 

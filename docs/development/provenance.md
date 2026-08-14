@@ -23,7 +23,7 @@ independent clean-room creation of the common infrastructure.
 | `WsprryPi/WsprryPi` | `d50dbf9447cdf72e49f8e94278516c6a08313ca6` | Product policy, historical qualification, and integration boundary. |
 | `WsprryPi/WSPR-Transmitter` | `747db7e5f8b857c432eb96b05e74944de6b58940` | Legacy BCM mailbox/DMA/PWM/GPCLK behavior and tests. |
 | `WsprryPi/Mailbox` | `73943ec32448715a098b784368b74b6e315c2fcc` | Legacy allocation and mapping dependency to remove. |
-| Raspberry Pi Linux | `rpi-6.12.y` inspected during 2026-08-14 research | Stock `clk-bcm2835`, BCM DMAengine, and device-tree interface evidence; pin an exact commit before implementation. |
+| Raspberry Pi Linux | `rpi-6.12.y` at `f7b06ac140e17a0e6d30fcc9ddeebc0e60943cea` | Phase L1B stock `clk-bcm2835`, BCM DMAengine, PWM, pinctrl, sound, configuration, device-tree, timing, and lifetime interface evidence. This source identity is not build or target qualification. |
 
 Inspection identities show what was reviewed, not qualification.
 
